@@ -1,0 +1,86 @@
+# Task 4: Firewall Configuration and Traffic Filtering using UFW
+
+## Introduction
+
+A firewall is one of the most important components of a computer's security architecture. It acts as a security barrier between a trusted internal network and untrusted external networks by monitoring and filtering incoming and outgoing network traffic according to predefined security rules.
+
+Linux systems commonly use Netfilter as the underlying packet filtering framework, while UFW (Uncomplicated Firewall) provides a user-friendly interface for managing firewall rules without requiring complex iptables commands. UFW simplifies firewall administration by allowing administrators to create, modify, and remove firewall rules using simple commands.
+
+In this task, UFW was used to configure firewall policies, block insecure services, allow secure communication, and verify that the rules were successfully applied.
+
+## Procedure
+
+### Step 1 – Verify UFW Installation
+
+The installed version of UFW was verified to ensure that the firewall utility was available on the system. If it was not installed, it was installed using the APT package manager.
+
+### Step 2 – Check Existing Firewall Status
+
+The current firewall status and existing rules were examined using the verbose status command. This helped determine whether the firewall was active and whether any rules already existed before making changes.
+
+### Step 3 – Enable the Firewall
+
+The firewall was enabled to activate packet filtering. Once enabled, UFW began enforcing the configured security rules for incoming and outgoing network traffic.
+
+### Step 4 – Block Telnet (Port 23)
+
+A firewall rule was created to deny inbound traffic on TCP port 23, which is used by the Telnet protocol.
+
+Telnet is considered insecure because it transmits usernames, passwords, and other data in plain text. Blocking this port prevents attackers from attempting unauthorized Telnet connections and encourages the use of secure alternatives.
+
+### Step 5 – Allow SSH (Port 22)
+
+A rule was added to allow inbound SSH traffic on port 22. SSH provides encrypted remote administration and is the recommended replacement for Telnet.
+
+Allowing SSH ensures that legitimate administrators can securely manage the Linux system remotely while maintaining encrypted communication.
+
+### Step 6 – Verify Firewall Rules
+
+The configured firewall rules were displayed using the numbered status command. This confirmed that:
+
+* SSH traffic (Port 22) was allowed.
+* Telnet traffic (Port 23) was blocked.
+* The firewall was actively enforcing the configured rules.
+
+### Step 7 – Remove the Test Rule
+
+After successfully verifying the firewall behavior, the temporary rule blocking Port 23 was removed to restore the firewall to its original configuration. This demonstrates proper firewall rule management and cleanup after testing.
+
+## Commands Used
+
+* Verify UFW installation
+* Check firewall status
+* Enable firewall
+* Block Telnet (Port 23)
+* Allow SSH (Port 22)
+* Display firewall rules
+* Delete firewall rule
+* Verify final configuration
+
+## Expected Outcome
+
+After completing the task:
+
+* The Linux firewall was successfully enabled.
+* Inbound Telnet connections were blocked.
+* Secure SSH access remained permitted.
+* Firewall rules were verified using UFW.
+* The temporary testing rule was removed successfully.
+* The overall firewall configuration demonstrated effective traffic filtering and basic network security practices.
+
+## Learning Outcomes
+
+Through this practical exercise, the following concepts were learned:
+
+* Fundamentals of host-based firewalls
+* Network traffic filtering
+* Difference between allowing and blocking ports
+* Managing inbound firewall rules
+* Basic firewall administration using UFW
+* Importance of securing remote access services
+* Protecting systems by disabling insecure protocols
+* Verification and maintenance of firewall configurations
+
+## Conclusion
+
+This task provided hands-on experience with Linux firewall management using UFW. By enabling the firewall, blocking the insecure Telnet service, allowing secure SSH access, verifying firewall rules, and restoring the original configuration, the task demonstrated how firewall policies can significantly improve system security. Understanding firewall configuration is a fundamental cybersecurity skill and serves as the foundation for securing servers, workstations, and enterprise networks against unauthorized access.
